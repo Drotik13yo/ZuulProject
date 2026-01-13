@@ -22,6 +22,8 @@ class Game
 		Room pub = new Room("in the campus pub");
 		Room lab = new Room("in a computing lab");
 		Room office = new Room("in the computing admin office");
+		Room basement = new Room("in dark basement");
+		Room attic = new Room("in dark attic");
 
 		// Initialise room exits
 		outside.AddExit("east", theatre);
@@ -34,8 +36,10 @@ class Game
 
 		lab.AddExit("north", outside);
 		lab.AddExit("east", office);
+		lab.AddExit("down", basement);
 
 		office.AddExit("west", lab);
+		office.AddExit("up", attic);
 
 		// Create your Items here
 		// ...
