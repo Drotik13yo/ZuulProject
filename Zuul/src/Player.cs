@@ -12,9 +12,9 @@ class Player
     }
 
 // methods
-private void Damage(int amount) { health -= amount; } // speler verliest health
-private void Heal(int amount) { health += amount; } // speler krijgt health
-private bool IsAlive() 
+public void Damage(int amount) { health -= amount; } // speler verliest health
+public void Heal(int amount) { health += amount; } // speler krijgt health
+public bool IsAlive() 
 { 
     return health > 0;
  } // checkt of speler nog leeft

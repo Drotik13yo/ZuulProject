@@ -104,7 +104,7 @@ class Game
 				PrintHelp();
 				break;
 			case "go":
-				GoRoom(command);
+				wantToQuit = GoRoom(command);
 				break;
 			case "quit":
 				wantToQuit = true;
@@ -137,14 +137,14 @@ class Game
 
 	// Try to go to one direction. If there is an exit, enter the new
 	// room, otherwise print an error message.
-	private void GoRoom(Command command)
+	private bool GoRoom(Command command)
 	{
 		if(!command.HasSecondWord())
 		{
 			// if there is no second word, we don't know where to go...
 			Console.WriteLine("Go where?");
-			return;
-		}
+			return false;
+		} 
 
 		string direction = command.SecondWord;
 
@@ -153,10 +153,24 @@ class Game
 		if (nextRoom == null)
 		{
 			Console.WriteLine("There is no door to "+direction+"!");
-			return;
+			return false;
 		}
 
 		player.CurrentRoom = nextRoom;
+		player.Damage(10);
 		Console.WriteLine(player.CurrentRoom.GetLongDescription());
+		Console.WriteLine("You are hungry!!! -10 health!!!");
+		if (!player.IsAlive())
+		{
+			Console.WriteLine("You are dead!");
+			return true;
+		}
+		return false;
+
 	}
+		
+
+
+	
+		
 }
