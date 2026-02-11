@@ -12,6 +12,17 @@ class Room
 	{
 		description = desc;
 		exits = new Dictionary<string, Room>();
+		chest = new Inventory(999999);
+		items = new List<Item>();
+	}
+	private List<Item> items;
+	public void AddItem(Item item)
+	{
+		items.Add(item); 
+	}
+	public List<Item> GetItems()
+	{
+		return items;
 	}
 
 	// Define an exit for this room.
@@ -58,4 +69,11 @@ class Room
 
 		return str;
 	}
+    private Inventory chest;
+    public Inventory Chest
+    {
+        get { return chest; }
+    }
+	
+
 }

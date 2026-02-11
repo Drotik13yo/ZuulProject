@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 class Game
 {
@@ -43,19 +44,27 @@ class Game
 		office.AddExit("west", lab);
 		office.AddExit("up", attic);
 
-		basement.AddExit("down",lab);
+		basement.AddExit("up",lab);
 
 		attic.AddExit("down",office);
 
 		// Create your Items here
-		// ...
-		// And add them to the Rooms
-		// ...
+		Item posion = new Item(1,"amazing posion", lab);
+		Item key = new Item(2, "gold key", basement);
+		Item bag = new Item(3, "old bag", attic);
 
+		// And add them to the Rooms
+		lab.AddItem(posion);
+		basement.AddItem(key);
+		attic.AddItem(bag);
 		// Start game outside
 		player.CurrentRoom = outside;
 	}
-
+	private void ItemDescription() 
+	//хочу чобы при 
+	{
+		Console.WriteLine("сюда хочу айтем любого предмета");
+	}
 	//  Main play routine. Loops until end of play.
 	public void Play()
 	{
@@ -72,6 +81,7 @@ class Game
 		Console.WriteLine("Thank you for playing.");
 		Console.WriteLine("Press [Enter] to continue.");
 		Console.ReadLine();
+		
 	}
 
 	// Print out the opening message for the player.
@@ -95,7 +105,7 @@ class Game
 		if(command.IsUnknown())
 		{
 			Console.WriteLine("I don't know what you mean...");
-			return wantToQuit; // false
+        	return false;
 		}
 
 		switch (command.CommandWord)
@@ -115,8 +125,31 @@ class Game
 			case "status":
 				Console.WriteLine(player.health);
 				break;
-		}
+			case "items":
+				var items = player.CurrentRoom.GetItems();
+				if (items.Count == 0)
+				{
+					Console.WriteLine("Unfortunatly, this room is empty");
+				}
+				else
+				{
+					foreach (Item item in items)
+					{
+						Console.WriteLine("There is a" + item.Description + " (" + item.Weight + "kg)");
+					}
+				}
+				break;
 
+				// foreach (Item item in (player.CurrentRoom.GetItems()))
+				// {
+				// 	Console.WriteLine(item.Description + " (" + item.Weight + "kg)");
+				// }
+				// else
+				// {Console.WriteLine("Where are no items in" player.CurrentRoom);}
+				
+				
+			
+		}
 		return wantToQuit;
 	}
 
